@@ -72,12 +72,17 @@ except ImportError:
 
     def sign(x) -> float:  # type: ignore
         """signum"""
+        if isnan(x):
+            return x
         if x < 0:
             y = -1.0
         elif x > 0:
             y = 1.0
         else:
             y = 0.0
+
+        if y == 0.0:
+            return copysign(0.0, x)
 
         return y
 
